@@ -8,6 +8,14 @@
     <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
     <link rel="icon" type="image/x-ico" href="assets/images/R.png" />
 
+    <!-- Google tag (Google Analytics 4) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJG9T9QS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css"
         integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA=="
@@ -77,18 +85,6 @@
     </script>
     <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
-
-    <!-- Hidden visitor tracking embeds. The scripts and image still load, but their widgets do not occupy page space. -->
-    <div style="display: none;" aria-hidden="true">
-        <script type="text/javascript" id="mapmyvisitors"
-            src="//mapmyvisitors.com/map.js?d=w80Y979lhTVHZjq3Hsfrt8T9pUx0LrH3rnLm4JFQJkk&amp;cl=ffffff&amp;w=a"></script>
-        <a href="https://mapmyvisitors.com/web/1c7on" title="Visit tracker">
-            <img src="https://mapmyvisitors.com/map.png?d=w80Y979lhTVHZjq3Hsfrt8T9pUx0LrH3rnLm4JFQJkk&amp;cl=ffffff"
-                alt="" />
-        </a>
-        <script type="text/javascript" id="mmvst_globe"
-            src="//mapmyvisitors.com/globe.js?d=_fYvlRj-rEbRwLNXwjvmrr_nYupQmJvSzfFyJF-jsTE"></script>
-    </div>
 
 </body>
 
