@@ -92,20 +92,25 @@ $(function () {
     initResearchAreas();
 })
 
-// Research areas: each underlined term in the statement lists its papers. CSS
-// shows the list under the statement on hover and on keyboard focus; here it is
-// moved under its term, as far as the statement's width allows, and a tap
-// toggles it on screens that cannot hover.
+// Research areas: each underlined term in the statement (or in the focus list)
+// lists its papers. CSS shows the list under the statement or the focus list on
+// hover and on keyboard focus; here it is moved under its term, as far as that
+// block's width allows, and a tap toggles it on screens that cannot hover.
 function initResearchAreas() {
     var areas = Array.prototype.slice.call(document.querySelectorAll('.research-area'));
     if (!areas.length) { return; }
 
+    // The block the list hangs from: the positioned ancestor its offset is set against.
+    function frameOf(area) {
+        return area.closest('.research-topic, .research-focus-list') || area.parentNode;
+    }
+
     function place(area) {
         var pop = area.querySelector('.research-area-pop');
-        var statement = area.parentNode;
+        var frame = frameOf(area);
         pop.classList.add('is-measuring');
-        var room = statement.clientWidth - pop.offsetWidth;
-        var left = area.getBoundingClientRect().left - statement.getBoundingClientRect().left;
+        var room = frame.clientWidth - pop.offsetWidth;
+        var left = area.getBoundingClientRect().left - frame.getBoundingClientRect().left;
         pop.style.setProperty('--pop-left', Math.max(0, Math.min(left, room)) + 'px');
         pop.classList.remove('is-measuring');
     }
@@ -133,7 +138,9 @@ function initResearchAreas() {
     // would keep its old offset.
     function placeAll() { areas.forEach(place); }
     if (window.ResizeObserver) {
-        new ResizeObserver(placeAll).observe(areas[0].parentNode);
+        var observer = new ResizeObserver(placeAll);
+        areas.map(frameOf).filter(function (frame, i, all) { return all.indexOf(frame) === i; })
+            .forEach(function (frame) { observer.observe(frame); });
     } else {
         window.addEventListener('resize', placeAll);
     }

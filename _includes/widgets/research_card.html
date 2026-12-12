@@ -6,19 +6,26 @@
     {% if site.data.profile.research_statement %}
     {%- comment -%}
     The statement, then on a second line the research areas. An area with papers
-    gets a dotted underline and a list of them (title, then venue) on hover.
+    (or a note) gets a dotted underline and a list of them (title, then venue) on hover.
     {%- endcomment %}
     <p class="research-topic">{{ site.data.profile.research_statement }}
         {%- if areas and areas.size > 0 -%}
         <br>{{ site.data.profile.research_areas_lead }}
         {%- for area in areas -%}
         {%- assign area_papers = papers | where_exp: "paper", "paper.interests contains area.interest" -%}
+        {%- for hidden in area.exclude -%}
+        {%- assign area_papers = area_papers | where_exp: "paper", "paper.slug != hidden" -%}
+        {%- endfor -%}
         {%- if forloop.last and forloop.length > 1 %} and{% endif %}
-        {% if area_papers.size > 0 -%}
+        {% if area_papers.size > 0 or area.note -%}
         <span class="research-area" tabindex="0" aria-describedby="research-area-{{ forloop.index }}">{{ area.name }}<span class="research-area-pop" id="research-area-{{ forloop.index }}" role="tooltip">
+            {%- if area_papers.size > 0 -%}
             {%- for paper in area_papers -%}
             <span class="research-area-paper"><span class="research-area-title">{{ paper.title }}</span> {% include widgets/venue_badge.html item=paper %}</span>
             {%- endfor -%}
+            {%- else -%}
+            <span class="research-area-note">{{ area.note }}</span>
+            {%- endif -%}
         </span></span>
         {%- else -%}
         {{ area.name }}
@@ -33,7 +40,21 @@
         <span class="research-focus-label" id="research-focus-label">Current focus</span>
         <ol class="research-focus-list" role="list" aria-labelledby="research-focus-label">
             {% for direction in site.data.profile.research_focus %}
-            <li><span>{{ direction }}</span></li>
+            {%- assign focus_papers = "" | split: "" -%}
+            {%- if direction.papers -%}
+            {%- assign focus_papers = papers | where_exp: "paper", "direction.papers contains paper.slug" -%}
+            {%- endif %}
+            <li><span>
+                {%- if focus_papers.size > 0 -%}
+                <span class="research-area" tabindex="0" aria-describedby="research-focus-{{ forloop.index }}">{{ direction.name }}<span class="research-area-pop" id="research-focus-{{ forloop.index }}" role="tooltip">
+                    {%- for paper in focus_papers -%}
+                    <span class="research-area-paper"><span class="research-area-title">{{ paper.title }}</span> {% include widgets/venue_badge.html item=paper %}</span>
+                    {%- endfor -%}
+                </span></span>
+                {%- else -%}
+                {{ direction.name }}
+                {%- endif -%}
+            </span></li>
             {% endfor %}
         </ol>
     </div>

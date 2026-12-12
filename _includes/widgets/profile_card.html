@@ -19,6 +19,7 @@
                         <h1 class="profile-name">
                             {{ site.data.profile.primary_name }} <small>{{ site.data.profile.secondary_name }}</small>
                         </h1>
+                        {% if site.data.profile.positions and site.data.profile.positions.size > 0 %}
                         <div class="text-profile-position">
                             {% for position in site.data.profile.positions %}
                             {% if position.logo -%}
@@ -27,6 +28,7 @@
                             {{ position.name }}<br/>
                             {% endfor %}
                         </div>
+                        {% endif %}
                         <div class="text-profile-bio mt-3" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
                             {{ site.data.profile.short_bio }}
                         </div>
