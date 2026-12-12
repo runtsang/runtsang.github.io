@@ -22,6 +22,16 @@ authors:
   - Qifan Wang
   - Heng Fan
   - Dongfang Liu
+# Shown under the cover where other papers list their industry recognition, in grey.
+# `text` may hold HTML. The cited paper is arXiv:2611.24778 (authors in its order).
+cover_note:
+  label: Concurrent Work
+  text: >-
+    Complementary to the
+    <a href="https://arxiv.org/abs/2611.24778" target="_blank" rel="noopener">counterfactual world models</a>
+    of Yann LeCun and colleagues.
+  link: https://lnkd.in/p/gsqBBjER
+  link_text: Comparison
 links:
   Homepage💻: https://fork-jepa.github.io/
 ---

@@ -1,6 +1,7 @@
-{% if site.data.profile.work_experience %}
+{% if site.data.profile.work_experience or site.data.profile.research_experience %}
 <div id="work-experience" class="exp-section section-anchor">
     <h2 class="panel-title">Work Experience</h2>
+    {% if site.data.profile.work_experience %}
     <div class="exp-list">
         {% for item in site.data.profile.work_experience %}
         <div class="exp-item work-exp-item">
@@ -25,5 +26,27 @@
         </div>
         {% endfor %}
     </div>
+    {% endif %}
+    {%- comment -%}
+    Research assistantships sit apart from the jobs above and outside their date
+    order, in lighter type: the role as a label centred on a dashed rule, then one
+    line per institution (logo, name, dates), the rail running from the first logo down.
+    {%- endcomment %}
+    {% for group in site.data.profile.research_experience %}
+    <div class="exp-divider">{{ group.name }}</div>
+    <div class="exp-list exp-list-light">
+        {% for place in group.places %}
+        <div class="exp-item work-exp-item">
+            {% if place.logo %}
+            <img src="{{ place.logo | relative_url }}" alt="" class="work-exp-marker{% if place.logo_fit == 'contain' %} is-contained{% endif %}">
+            {% endif %}
+            <div class="exp-header">
+                <div class="exp-company-name">{{ place.name }}</div>
+                <span class="exp-date">{{ place.date }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
 </div>
 {% endif %}

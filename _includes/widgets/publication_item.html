@@ -23,6 +23,15 @@
                     <a href="#" class="pub-industry-toggle pub-industry-less" role="button" aria-expanded="true">&larr; Collapse</a></p>
             </div>
             {%- endif %}
+            {%- if item.cover_note %}
+            {%- comment -%} Same block and type as the industry list, all in the secondary grey. {%- endcomment %}
+            <div class="pub-industry pub-cover-note" tabindex="-1">
+                <p class="pub-industry-text"><a href="#" class="pub-industry-toggle pub-industry-more" role="button" aria-expanded="false">&rarr; Expand</a><span class="pub-industry-label">{{ item.cover_note.label }}:</span>
+                    {{ item.cover_note.text }}
+                    {%- if item.cover_note.link %} <a href="{{ item.cover_note.link }}" target="_blank" rel="noopener">{{ item.cover_note.link_text | default: "Link" }}</a>{% endif %}
+                    <a href="#" class="pub-industry-toggle pub-industry-less" role="button" aria-expanded="true">&larr; Collapse</a></p>
+            </div>
+            {%- endif %}
         </div>
         <div class="col-md-9 py-3">
             <h3 class="pub-title">

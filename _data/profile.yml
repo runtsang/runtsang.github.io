@@ -2,10 +2,10 @@ primary_name: "Run Zeng"
 secondary_name: ""
 navbar_name: "Run Zeng"
 
-positions:
-- logo: /assets/images/badges/RIT_2018_logo_short_orange.svg.png  # Logo is optional
-  name: RIT Research Assistant
-# - name: Position 2 without logo
+# Lines under the name (logo optional). None are shown for now.
+positions: []
+# - logo: /assets/images/badges/RIT_2018_logo_short_orange.svg.png
+#   name: RIT Research Assistant
 
 
 email: "run@mail.rit.edu"
@@ -42,6 +42,8 @@ short_bio: >-
 # Research panel on the homepage: a one-sentence statement plus the current directions.
 # The sentence continues on a second line with `research_areas_lead` and the areas;
 # hovering an area lists the papers tagged with its `interest` (title, then venue).
+# `exclude` leaves papers out of that list by file name (their tags stay as they are);
+# an area left with no papers shows its `note` instead.
 research_statement: >-
   My research focuses on efficient LLMs across their full lifecycle,
 research_areas_lead: spanning
@@ -50,15 +52,21 @@ research_areas:
     interest: LLMs Training
   - name: adaptation
     interest: LLMs Adaptation
+    exclude: [2026-Q-Bridge]
   - name: reasoning
     interest: Reasoning
+    exclude: [2026-EACL-Findings]
   - name: agentic systems
     interest: Agentic AI
+    exclude: [2026-Q-Bridge]
+    note: Currently working on it.
+# A direction with `papers` (file names) lists them on hover, like the areas above.
 research_focus:
-  - '<abbr title="Recursive Self-Improvement">RSI</abbr> Agents'
-  - '<abbr title="Recursive Self-Improvement">RSI</abbr> Robotics'
-  - 'World Models for Science'
-  - 'World Model Training'
+  - name: 'Agent Efficiency through <abbr title="Recursive Self-Improvement">RSI</abbr>'
+  - name: '<abbr title="Recursive Self-Improvement">RSI</abbr> Robotics'
+  - name: World Models for Science
+  - name: World Model Training
+    papers: [2026-Fork-JEPA]
 
 # Order of the Interest chips in the Publications filter.
 research_interests: [LLMs, GenAI, Agentic AI, LLMs Adaptation, LLMs Training, Reasoning, RL]
@@ -90,13 +98,34 @@ work_experience:
       <li>Enabling recursive self-improvement (RSI) of MLE agents through prompt self-evolution.</li>
     </ul>
 
+# Listed under Work Experience apart from the jobs above and in lighter type: the
+# role as a label centred on a dashed rule, then one line per institution, newest first.
+# `logo_fit: contain` shows a logo that is not square whole, on no tile.
+research_experience:
+- name: Research Assistant
+  places:
+    - name: Purdue University
+      logo: /assets/images/institutions/purdue.svg
+      logo_fit: contain
+      date: Aug. 2026 - Present
+    - name: Rochester Institute of Technology
+      logo: /assets/images/badges/RIT_orange.jpg
+      date: Aug. 2024 - May. 2026
+
 experience:
+- name: Personal Agents' Last Exam
+  github_repo: MatrAIx-ai/Personal-Agents-Last-Exam
+  position: Contributor
+  date: Dec. 2026 - Present
+  details: >-
+    <ul>
+      <li>An open-source benchmark of real-world tasks with verifiable outcomes, testing whether personal agents give useful, personalized help over time.</li>
+    </ul>
 - name: RebuttalStudio
   github_repo: runtsang/RebuttalStudio
   position: Project Lead
   date: Feb. 2026 - Mar. 2026
   details: >-
-    Github: <a href="https://github.com/runtsang/RebuttalStudio" target="_blank">https://github.com/runtsang/RebuttalStudio</a>
     <ul>
       <li>A rebuttal editor for researchers to craft high-quality academic rebuttals.</li>
     </ul>
@@ -105,7 +134,6 @@ experience:
   position: Contributor
   date: Apr. 2023 - Sep. 2023
   details: >-
-    Github: <a href="https://github.com/candle-org/MindAct" target="_blank">https://github.com/candle-org/MindAct</a>
     <ul>
       <li>Contributed to a community with 900+ Stars, 500+ Issues, and 1,800+ PRs.</li>
       <li>Provided users with a easy-to-use and high-performance SOTA LLMs. </li>
@@ -139,9 +167,6 @@ news_pinned:
   - icon: "🔥"
     text: >-
       I am actively looking for <strong>full-time / new grad research opportunities</strong> in Reasoning, RL and Agentic AI after May 2027.
-  - icon: "☕"
-    text: >-
-      I will be at <strong>NeurIPS 2026</strong> in Atlanta this December. Feel free to grab a coffee together!
 
 news:
   - con: NeurIPS

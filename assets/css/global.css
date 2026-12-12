@@ -390,6 +390,9 @@ mark {
     margin-bottom: 0.85rem;
 }
 
+/* A direction with papers lists them from the foot of the focus list, the same way */
+.research-focus-list { position: relative; }
+
 /* The paper lists hang below the panel's edge, over the panel that follows */
 .research-panel {
     position: relative;
@@ -467,6 +470,9 @@ mark {
 .research-area-paper + .research-area-paper { margin-top: 0.35rem; }
 .research-area-title { text-wrap: balance; }
 .research-area-paper .badge { flex: none; }
+
+/* An area with no papers yet says so, in the secondary text colour */
+.research-area-note { color: var(--muted); }
 
 .research-focus {
     display: flex;
@@ -790,6 +796,25 @@ mark {
     align-items: center;
 }
 
+/* Splits the research assistantships from the jobs: their role as a grey label
+   centred on the same dashed rule as "Current focus" */
+.exp-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 16px 0 12px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.exp-divider::before,
+.exp-divider::after {
+    content: '';
+    flex: 1;
+    border-top: 1px dashed var(--accent-line);
+}
+
 .work-exp-item::before { display: none; }
 
 .work-exp-marker {
@@ -798,11 +823,42 @@ mark {
     top: 0;
     width: 24px;
     height: 24px;
-    border-radius: 50%;
+    border-radius: 3px;   /* square logos, corners barely softened */
     object-fit: cover;
-    background: #c74634;
+    background: var(--surface);
     border: 1px solid var(--border);
     z-index: 1;
+}
+
+/* A logo that is not square is shown whole on no tile, a little wider, centred on the rail */
+.work-exp-marker.is-contained {
+    left: -39px;
+    width: 30px;
+    object-fit: contain;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+/* Research assistantships: one line each, in grey (they are not jobs in the sense
+   of the entries above the rule). The rail starts under the first logo and only
+   joins one logo to the next. */
+.exp-list-light { border-left-color: transparent; }
+
+.exp-list-light .exp-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 24px;       /* the logo's foot */
+    bottom: -16px;   /* the next logo's head, across the list's gap */
+    width: 1px;
+    background: var(--border);
+}
+
+.exp-list-light .exp-company-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
 }
 
 .plain-list {
@@ -1104,6 +1160,12 @@ mark {
     overflow: visible;
 }
 
+/* A note is short and always shown whole: the card grows to fit it if need be */
+.pub-cover-col > .pub-cover-note {
+    flex: none;
+    overflow: visible;
+}
+
 .pub-industry {
     --industry-lh: 1.5;
     font-size: 0.85rem;
@@ -1121,6 +1183,9 @@ mark {
 }
 
 .pub-industry-name { white-space: nowrap; }
+
+/* A note in the same place (e.g. concurrent work) is grey throughout, links aside */
+.pub-cover-note { color: var(--muted); }
 
 .pub-industry-toggle {
     display: none;

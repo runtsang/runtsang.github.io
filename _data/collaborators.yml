@@ -102,8 +102,8 @@
   type: research
   url: https://www.purdue.edu/
   logos:
+    # The Motion P; its gold reads on both themes, so no `dark: invert`.
     - src: /assets/images/institutions/purdue.svg
-      dark: invert
 - name: Kent State University
   key: kent
   type: research
