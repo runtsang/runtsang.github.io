@@ -6,7 +6,7 @@ publication_groups: [lead]
 pub:            ""
 pub_last:       ' <span class="badge badge-pill badge-publication badge-secondary">arXiv</span>'
 pub_date:       "2026"
-interests:      ["LLMs", "GenAI", "Agentic AI", "LLMs Adaptation"]
+interests:      ["LLMs", "GenAI"]
 note:           "Code Translation"
 
 abstract: >-

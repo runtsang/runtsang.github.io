@@ -30,7 +30,7 @@ short_bio: >-
   </p>
   <hr>
   <p>
-    <a href="/assets/files/resume_runjia.pdf" download="resume_runjia.pdf">My Resume: <i class="fas fa-file-pdf" aria-hidden="true"></i> resume_runjia.pdf</a>
+    <a href="/assets/files/resume_runjia_Dec23.pdf" download="resume_runjia_Dec23.pdf">My Resume: <i class="fas fa-file-pdf" aria-hidden="true"></i> resume_runjia_Dec23.pdf</a>
   </p>
   <p>
     University email: rz4545@<span class="hl">rit.edu</span> (Preferred) / run@<span class="hl">mail.rit.edu</span>
@@ -52,13 +52,11 @@ research_areas:
     interest: LLMs Training
   - name: adaptation
     interest: LLMs Adaptation
-    exclude: [2026-Q-Bridge]
   - name: reasoning
     interest: Reasoning
     exclude: [2026-EACL-Findings]
   - name: agentic systems
     interest: Agentic AI
-    exclude: [2026-Q-Bridge]
     note: Currently working on it.
 # A direction with `papers` (file names) lists them on hover, like the areas above.
 research_focus:
@@ -149,7 +147,7 @@ experience:
 
 service:
 - role: Reviewer
-  venues: NeurIPS, ICML, ICLR, IJCV, CVPR, AAAI, TCSVT, MTA
+  venues: NeurIPS, ICML, ICLR, IJCV, CVPR, AAAI, COLING, TCSVT, MTA
   note: 300+ papers reviewed
 
 awards:

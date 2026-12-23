@@ -9,7 +9,7 @@ I am a third-year Ph.D. student in Electrical and Computer Engineering at Roches
 - **Experience:** Applied Scientist Intern at Oracle (summer 2026).
 - **Open to:** full-time / new grad research opportunities in reasoning, RL, and agentic AI after May 2027.
 
-More on [Google Scholar](https://scholar.google.com/citations?user=iiLwKSsAAAAJ) and [LinkedIn](https://www.linkedin.com/in/runjiazeng/), or in my [résumé](https://runjia.tech/assets/files/resume_runjia.pdf).
+More on [Google Scholar](https://scholar.google.com/citations?user=iiLwKSsAAAAJ) and [LinkedIn](https://www.linkedin.com/in/runjiazeng/), or in my [résumé](https://runjia.tech/assets/files/resume_runjia_Dec23.pdf).
 
 ## Credits
 
